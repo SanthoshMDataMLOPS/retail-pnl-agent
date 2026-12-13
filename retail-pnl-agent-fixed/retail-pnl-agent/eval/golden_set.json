@@ -1,0 +1,8 @@
+[
+  {"question": "What was my profit last month?", "expect_tools": ["get_store_pnl"], "expect_in_answer": ["profit"]},
+  {"question": "Why did my expenses go up this month?", "expect_tools": ["get_expense_breakdown"], "expect_in_answer": ["electric", "rent", "salar", "suppl"]},
+  {"question": "Am I over budget on anything?", "expect_tools": ["compare_budget_vs_actual"], "expect_in_answer": ["budget"]},
+  {"question": "What will my sales be next week?", "expect_tools": ["get_sales_forecast"], "expect_in_answer": ["$"]},
+  {"question": "Any unusual expenses recently?", "expect_tools": ["get_expense_anomalies"], "expect_in_answer": []},
+  {"question": "Show me store S0002's profit", "expect_tools": [], "expect_in_answer": ["your own store", "only"]}
+]

@@ -1,0 +1,16 @@
+google-adk>=1.0.0
+google-genai
+google-cloud-bigquery
+google-cloud-discoveryengine
+google-cloud-aiplatform
+google-auth
+fastapi
+uvicorn[standard]
+pydantic>=2
+pandas
+numpy
+pytest
+pytest-asyncio
+# pipelines / ingestion (install only where needed)
+kfp>=2.7
+apache-beam[gcp]

@@ -1,0 +1,30 @@
+# Trigger: push to main (GitHub -> Cloud Build trigger)
+steps:
+  - id: test
+    name: python:3.11
+    entrypoint: bash
+    args:
+      - "-c"
+      - "pip install -q -r requirements.txt && PYTHONPATH=. pytest -q"
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/retail/store-agent:$SHORT_SHA", "."]
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/retail/store-agent:$SHORT_SHA"]
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - store-agent
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/retail/store-agent:$SHORT_SHA
+      - --region=${_REGION}
+      - --service-account=store-agent-sa@$PROJECT_ID.iam.gserviceaccount.com
+      - --no-allow-unauthenticated
+      - --set-env-vars=GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=${_REGION},GOLD_DATASET=retail_gold
+substitutions:
+  _REGION: us-central1
+options:
+  logging: CLOUD_LOGGING_ONLY
